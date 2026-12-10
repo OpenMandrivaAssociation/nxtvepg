@@ -43,6 +43,8 @@ refer to the documentation in the "Help" menus or the UNIX manual page.
 %setup -q
 
 %build
+# The sources typedef bool. C23 makes that a keyword.
+export CFLAGS="%{optflags} -std=gnu17"
 make prefix="%{_prefix}" TCL_VER=%{tcl_version} \
  TCL_LIBRARY_PATH=%{_datadir}/tcl%{tcl_version} \
  TK_LIBRARY_PATH=%{_datadir}/tk%{tcl_version}
