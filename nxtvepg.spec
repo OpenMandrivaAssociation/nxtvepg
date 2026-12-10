@@ -150,10 +150,10 @@ rm -rf %{buildroot}
 - fix deps
 - added some lib64 fixes
 
-* Thu Oct 06 2005 Nicolas Lécureuil <neoclust@mandriva.org> 2.7.6-2mdk
+* Thu Oct 06 2005 Nicolas LÃ©cureuil <neoclust@mandriva.org> 2.7.6-2mdk
 - BuildRequires Fix
 
-* Wed Oct 05 2005 Nicolas Lécureuil <neoclust@mandriva.org> 2.7.6-1mdk
+* Wed Oct 05 2005 Nicolas LÃ©cureuil <neoclust@mandriva.org> 2.7.6-1mdk
 - 2.7.6
 
 * Wed Mar 09 2005 Laurent Culioli <laurent@mandrake.org> 2.7.4-1mdk
