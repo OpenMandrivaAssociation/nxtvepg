@@ -41,10 +41,13 @@ refer to the documentation in the "Help" menus or the UNIX manual page.
 
 %prep
 %setup -q
+# Tcl_Interp is opaque. Read the command result through the public call.
+sed -i 's/interp->result/Tcl_GetStringResult(interp)/g' epgui/pinetbox.c epgui/pilistbox.c
 
 %build
 # The sources typedef bool. C23 makes that a keyword.
-export CFLAGS="%{optflags} -std=gnu17"
+# Tcl 9 no longer defines CONST. The command callbacks still use it.
+export CFLAGS="%{optflags} -std=gnu17 -DCONST=const"
 make prefix="%{_prefix}" TCL_VER=%{tcl_version} \
  TCL_LIBRARY_PATH=%{_datadir}/tcl%{tcl_version} \
  TK_LIBRARY_PATH=%{_datadir}/tk%{tcl_version}
