@@ -58,7 +58,13 @@ make prefix="%{_prefix}" TCL_VER=%{tcl_version} \
 
 %install
 rm -rf %{buildroot}
-make ROOT=%{buildroot} prefix=%{_prefix} resdir=%{buildroot}%{_libdir}/X11 \
+# This section does not inherit CFLAGS. The daemon is compiled here, and the
+# Makefile falls back to C23 when CFLAGS is empty. bool is then a keyword.
+export CFLAGS="%{optflags} -std=gnu17 -DCONST=const"
+make ROOT=%{buildroot} prefix=%{_prefix} TCL_VER=%{tcl_version} \
+ TCL_LIBRARY_PATH=%{_datadir}/tcl%{tcl_version} \
+ TK_LIBRARY_PATH=%{_datadir}/tk%{tcl_version} \
+ resdir=%{buildroot}%{_libdir}/X11 \
  mandir=%{buildroot}%{_mandir}/man1 install
 
 # menu
