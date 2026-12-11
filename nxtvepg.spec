@@ -50,7 +50,9 @@ sed -i 's/interp->result/Tcl_GetStringResult(interp)/g' epgui/pinetbox.c epgui/p
 # The sources typedef bool. C23 makes that a keyword.
 # Tcl 9 no longer defines CONST. The command callbacks still use it.
 export CFLAGS="%{optflags} -std=gnu17 -DCONST=const"
+# The Makefile links -ltk$(TCL_VER). Tk 9 is libtcl9tk9.1.so; libtk9.1.so does not exist.
 make prefix="%{_prefix}" TCL_VER=%{tcl_version} \
+ GUILIBS="-ltcl9tk%{tcl_version} -ltcl%{tcl_version} -L/usr/X11R6/lib -lX11 -lXmu -ldl" \
  TCL_LIBRARY_PATH=%{_datadir}/tcl%{tcl_version} \
  TK_LIBRARY_PATH=%{_datadir}/tk%{tcl_version}
 
