@@ -1,0 +1,501 @@
+diff -ru a/epgui/dumphtml.c b/epgui/dumphtml.c
+--- a/epgui/dumphtml.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/dumphtml.c	2026-12-11 13:31:38.256308906 +0100
+@@ -443,8 +443,8 @@
+    Tcl_Obj  * pImgSpec;
+    const char * pFmtStr;
+    bool  hasBold, hasEm, hasStrike, hasColor;
+-   int   fmtObjc;
+-   int   imgObjc;
++   Tcl_Size fmtObjc;
++   Tcl_Size imgObjc;
+    int   charLen;
+    uint  colIdx;
+    uint  len;
+@@ -632,7 +632,7 @@
+    char * pFileName;
+    FILE *fpSrc, *fpDst;
+    int  doTitles, doDesc, optAppend, optSelOnly, optMaxCount, hyperlinkColIdx, optTextFmt;
+-   int  colCount;
++   Tcl_Size colCount;
+    int  result;
+ 
+    if (objc != 1+9)
+@@ -720,7 +720,8 @@
+    Tcl_Obj  * pVarObj;
+    Tcl_Obj ** pColObjv;
+    int  optHtmlType, optAppend, optSel, optMaxCount, optHyperlinks, optTextFmt;
+-   int  optUseColsel, colCount, hyperlinkColIdx;
++   Tcl_Size colCount;
++   int optUseColsel, hyperlinkColIdx;
+    time_t now = time(NULL);
+ 
+    optHtmlType = EpgDumpHtml_ReadTclInt(interp, "dumphtml_type", 0);
+diff -ru a/epgui/menucmd.c b/epgui/menucmd.c
+--- a/epgui/menucmd.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/menucmd.c	2026-12-11 13:31:38.266155203 +0100
+@@ -1046,8 +1046,8 @@
+    Tcl_Obj ** pSelCniObjv;
+    Tcl_Obj ** pSupCniObjv;
+    uint * pSelCni, * pSupCni;
+-   uint cniSelCount;
+-   uint cniSupCount;
++   Tcl_Size cniSelCount;
++   Tcl_Size cniSupCount;
+    uint provCni;
+    uint idx;
+    int result;
+@@ -1312,7 +1312,7 @@
+ {
+    const char * const pUsage = "Usage: C_UpdateNetwopNames {<cni> <name> ...}";
+    Tcl_Obj ** pObjArgv;
+-   uint objCount;
++   Tcl_Size objCount;
+    uint * pCniList;
+    const char ** pNameList;
+    Tcl_DString * pDstrList;
+@@ -1406,7 +1406,8 @@
+    Tcl_Obj       ** pIdxArgv;
+    uint cniBuf[MAX_MERGED_DB_COUNT];
+    uint cniBufCount;
+-   uint attrCount, idxCount, idx, ati, matIdx, cni;
++   Tcl_Size attrCount, idxCount;
++   uint idx, ati, matIdx, cni;
+    int  result;
+ 
+    // note order must match that of enum MERGE_ATTRIB_TYPE
+@@ -1467,7 +1468,8 @@
+ {
+    Tcl_Obj ** pCniObjv;
+    uint cniBuf[MAX_MERGED_DB_COUNT];
+-   int  cniCount, cni, idx;
++   Tcl_Size cniCount;
++   int cni, idx;
+    int  result;
+ 
+    // parse CNI list, format: {0x0d94 ...}
+@@ -1790,7 +1792,8 @@
+    Tcl_Obj  ** pCniArgv;
+    uint      * pCniList;
+    int  idx;
+-   int  cni, cniCount;
++   Tcl_Size cniCount;
++   int cni;
+    int  autoStart;
+    int  result;
+ 
+@@ -2848,7 +2851,8 @@
+    RCFILE_NETACQ  rcNet;
+    Tcl_DString    dstr;
+    Tcl_Obj     ** cfArgv;
+-   int  cfArgc, cf_idx;
++   Tcl_Size cfArgc;
++   int cf_idx;
+    const char *pHostName, *pPort, *pIpStr, *pLogfileName;
+    int  do_tcp_ip, max_conn, fileloglev, sysloglev, remote_ctl;
+    int  keyIndex;
+@@ -3021,7 +3025,8 @@
+    const char * const pUsage = "Usage: C_UpdateTtxConfig <list>";
+    RCFILE_TTX  rxTtxGrab;
+    Tcl_Obj     ** cfArgv;
+-   int  cfArgc, cf_idx;
++   Tcl_Size cfArgc;
++   int cf_idx;
+    int  tmpInt;
+    int  keyIndex;
+    int  result;
+diff -ru a/epgui/pifilter.c b/epgui/pifilter.c
+--- a/epgui/pifilter.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/pifilter.c	2026-12-11 13:31:38.273297458 +0100
+@@ -74,7 +74,7 @@
+    const char * const pUsage = "Usage: C_SelectThemes <class 1..8> <themes-list>";
+    Tcl_Obj ** pThemes;
+    uchar usedClasses;
+-   int themeCount;
++   Tcl_Size themeCount;
+    int class, theme, idx;
+    int result; 
+    
+@@ -124,7 +124,8 @@
+    const char * const pUsage = "Usage: C_SelectSortCrits <class 1..8> <list>";
+    Tcl_Obj **pSortCritArgv;
+    uchar usedClasses;
+-   int class, sortcrit, sortcritCount, idx;
++   Tcl_Size sortcritCount;
++   int class, sortcrit, idx;
+    int result; 
+    
+    if ( (objc != 3)  || Tcl_GetIntFromObj(interp, objv[1], &class) ||
+@@ -203,7 +204,7 @@
+ {  
+    const char * const pUsage = "Usage: C_SelectNetwops <netwop-list>";
+    Tcl_Obj ** pNetwops;
+-   int netwopCount;
++   Tcl_Size netwopCount;
+    int netwop, idx;
+    int result; 
+    
+@@ -249,7 +250,8 @@
+ {  
+    const char * const pUsage = "Usage: C_SelectFeatures (<mask> <value>){0..6}";
+    Tcl_Obj ** pFeatures;
+-   int idx, featureCount;
++   Tcl_Size featureCount;
++   int idx;
+    int mask, value;
+    int result; 
+    
+@@ -363,9 +365,9 @@
+    const char * subStr;
+    sint  idx;
+    bool  enable;
+-   int strCount;
+-   int parCount;
+-   int subStrLen;
++   Tcl_Size strCount;
++   Tcl_Size parCount;
++   Tcl_Size subStrLen;
+    int result; 
+    
+    if (objc != 2) 
+@@ -613,7 +615,8 @@
+ {
+    const char * const pUsage = "Usage: C_ResetFilter <mask-list>";
+    Tcl_Obj   ** pKeyList;
+-   int  idx, keywordCount;
++   Tcl_Size keywordCount;
++   int idx;
+    int  filtIndex;
+    uint mask;
+    int  result; 
+@@ -687,7 +690,8 @@
+    uint  mask, class;
+    bool  globalInvert;
+    int   filtIndex;
+-   int   idx, keywordCount;
++   Tcl_Size keywordCount;
++   int idx;
+    int   result;
+ 
+    static CONST84 char * pKeywords[] = {"all", "netwops", "themes", "sortcrits",
+@@ -1315,7 +1319,8 @@
+    const char * pCfNetname;
+    uchar lang;
+    bool isFromAi;
+-   int seriesCount, series, idx;
++   Tcl_Size seriesCount;
++   int series, idx;
+    int result;
+ 
+    if (objc != 2) 
+@@ -1900,7 +1905,7 @@
+    uchar theme, netwop;
+    Tcl_Obj * pResultList;
+    bool  isFromAi;
+-   int   entryCount;
++   Tcl_Size entryCount;
+    int   result;
+ 
+    if (objc != 1)
+diff -ru a/epgui/pinetbox.c b/epgui/pinetbox.c
+--- a/epgui/pinetbox.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/pinetbox.c	2026-12-11 13:31:38.284492421 +0100
+@@ -4775,9 +4775,9 @@
+    Tcl_Obj   * pJoinVar;
+    Tcl_Obj  ** pJoinList;
+    Tcl_Obj  ** pCniList;
+-   uint  joinCount;
++   Tcl_Size joinCount;
+    uint  joinIdx;
+-   uint  cniCount;
++   Tcl_Size cniCount;
+    uint  cniIdx;
+    int   cni;
+    uchar netwop;
+@@ -4833,7 +4833,7 @@
+    int  netwop;
+    uint sel_idx;
+    sint idx;
+-   int  count;
++   Tcl_Size count;
+    bool result = FALSE;
+ 
+    EpgDbLockDatabase(dbc, TRUE);
+diff -ru a/epgui/pioutput.c b/epgui/pioutput.c
+--- a/epgui/pioutput.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/pioutput.c	2026-12-11 13:31:38.288622540 +0100
+@@ -174,11 +174,12 @@
+    Tcl_Obj  * pScIdxObj;
+    Tcl_Obj  * pTypeObj, * pValueObj;
+    const char * pText;
+-   int  len;
++   Tcl_Size len;
+    int  ucolType;
+-   int  filtCount, filtIdx;
++   Tcl_Size filtCount;
++   int filtIdx;
+    int  scIdx;
+-   int  fmtCount;
++   Tcl_Size fmtCount;
+ 
+    len = 0;
+    *pCharLen = 0;
+@@ -638,7 +639,7 @@
+    Tcl_Obj  * pTmpObj;
+    Tcl_Obj ** pColObjv;
+    int        box_type;
+-   int        colCount;
++   Tcl_Size colCount;
+    int   result = TCL_ERROR;
+ 
+    pTmpObj = Tcl_GetVar2Ex(interp, "pibox_type", NULL, TCL_GLOBAL_ONLY|TCL_LEAVE_ERR_MSG);
+@@ -794,7 +795,8 @@
+          {  // user-defined column consists of an image
+             Tcl_Obj ** pImgObjv;
+             Tcl_Obj  * pImgSpec;
+-            int        imgObjc, imgWidth, spaceWidth;
++            Tcl_Size imgObjc;
++            int imgWidth, spaceWidth;
+ 
+             if (imgCmdBuf[0] != 0)
+             {  // display the image currently in the buffer
+@@ -830,7 +832,8 @@
+             // special handling for weekday color column: no text, just bg color
+             // (note: any remaining text in the cache has already been written out above)
+             Tcl_Obj * TmpObjv[2];
+-            int oldCount, spaceWidth;
++            Tcl_Size oldCount;
++            int spaceWidth;
+             uint sumWidth;
+             struct tm * ptm;
+ 
+@@ -865,7 +868,7 @@
+          {  // text cache empty -> initialize it
+             // (note: even if the column is empty, at least a tab or newline is appended)
+             Tcl_Obj ** pFmtObjv;
+-            int oldCount, fmtCount;
++            Tcl_Size oldCount, fmtCount;
+             Tcl_ListObjLength(interp, objv[4], &oldCount);
+ 
+             // line number was specified; add 1 because first line is 1.0
+@@ -1074,7 +1077,7 @@
+          {  // user-defined column consists of an image
+             Tcl_Obj ** pImgObjv;
+             Tcl_Obj  * pImgSpec;
+-            int        imgObjc;
++            Tcl_Size imgObjc;
+ 
+             if (imgCmdBuf[0] != 0)
+             {  // display the image currently in the buffer
+@@ -1107,7 +1110,7 @@
+             // special handling for weekday color column: no text, just bg color
+             // (note: any remaining text in the cache has already been written out above)
+             Tcl_Obj * TmpObjv[2];
+-            int oldCount;
++            Tcl_Size oldCount;
+             struct tm * ptm;
+ 
+             sprintf(linebuf, "%d.%d", textRow + bufHeight + 1, bufCol);
+@@ -1136,7 +1139,7 @@
+          {  // text cache empty -> initialize it
+             // (note: even if the column is empty, at least a blank or newline is appended)
+             Tcl_Obj ** pFmtObjv;
+-            int oldCount, fmtCount;
++            Tcl_Size oldCount, fmtCount;
+             Tcl_ListObjLength(interp, objv[4], &oldCount);
+ 
+             sprintf(linebuf, "%d.%d", textRow + bufHeight + 1, bufCol);
+@@ -1202,7 +1205,7 @@
+    // append an empty line (as gap betwen PI) make sure the element is at least 3 lines high
+    do
+    {
+-      int oldCount;
++      Tcl_Size oldCount;
+       Tcl_ListObjLength(interp, objv[4], &oldCount);
+       Tcl_ListObjReplace(interp, objv[4], 0, oldCount, 0, NULL);
+       Tcl_SetStringObj(objv[3], "\n", 1);
+diff -ru a/epgui/piremind.c b/epgui/piremind.c
+--- a/epgui/piremind.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/piremind.c	2026-12-11 13:31:38.293820382 +0100
+@@ -97,7 +97,7 @@
+                                    Tcl_Obj *** ppElemArgv, int elemIdx )
+ {
+    Tcl_Obj  * pTmpObj;
+-   int   remCount, elemCount;
++   Tcl_Size remCount, elemCount;
+    int   result = TCL_OK;
+ 
+    if ( (ppElemArgv == NULL) ||
+@@ -159,7 +159,7 @@
+    Tcl_Obj  * pRemListObj;
+    Tcl_Obj  * pRemPiObj;
+    Tcl_Obj ** pElemArgv;
+-   int        elemCount;
++   Tcl_Size elemCount;
+    int        ctrl;
+ 
+    ctrl = EPGTCL_RPI_CTRL_DEFAULT;
+@@ -229,7 +229,7 @@
+    Tcl_HashEntry * pEntry;
+    Tcl_Obj  * pGrpTagList;
+    Tcl_Obj ** pGrpTagArgv;
+-   int   groupCount;
++   Tcl_Size groupCount;
+    int   cmpTag, tagIdx;
+    int   isNewCacheEntry;
+ 
+@@ -288,7 +288,7 @@
+    Tcl_HashEntry * pEntry;
+    Tcl_Obj  * pRemPiObj;
+    Tcl_Obj ** pElemArgv;
+-   int        elemCount;
++   Tcl_Size elemCount;
+    int        netwop, pil, start_time;
+ 
+    if ( (pRemListObj != NULL) &&
+@@ -364,7 +364,7 @@
+    Tcl_Obj ** pGrpTagArgv;
+    Tcl_Obj  * pGroupObj;
+    Tcl_Obj  * CacheIdxObj;
+-   int        groupCount;
++   Tcl_Size groupCount;
+    int        tagIdx;
+    int        cacheIdx;
+    int        groupTag = -1;
+@@ -490,7 +490,7 @@
+    Tcl_Obj         ** CmdToffObjv;
+    int    cache_idx;
+    int    msgMinStart, cmdMinStart, maxStart;
+-   int    cmdToffCount, msgToffCount;
++   Tcl_Size cmdToffCount, msgToffCount;
+    int    toffIdx, toffVal;
+    int    delta, minDelta;
+    time_t minAbsTime, eventAbsTime;
+@@ -616,7 +616,7 @@
+    Tcl_Obj          * pTmpList;
+    time_t eventAbsTime;
+    int    msgMinStart, msgMinStop, cmdMinStart, maxStart;
+-   int    cmdToffCount, msgToffCount;
++   Tcl_Size cmdToffCount, msgToffCount;
+    int    toffIdx, toffVal;
+    int    cache_idx;
+    int    remCtrl, remIdx;
+@@ -765,7 +765,7 @@
+    Tcl_Obj  * pRemListObj;
+    Tcl_Obj  * pNewRem;
+    uchar strbuf[16+2+1];
+-   int   newIdx;
++   Tcl_Size newIdx;
+ 
+    newIdx = -1;
+    pRemListObj = Tcl_GetVar2Ex(interp, "reminders", NULL, TCL_GLOBAL_ONLY);
+@@ -898,7 +898,8 @@
+    const char * const pUsage = "Usage: C_PiRemind_RemovePi [rem-idx]";
+    const PI_BLOCK * pPiBlock;
+    Tcl_Obj  * pRemListObj;
+-   sint  remIdx, remCount;
++   Tcl_Size remCount;
++   sint remIdx;
+    bool  changed;
+    int   result;
+ 
+@@ -977,8 +978,9 @@
+    Tcl_Obj  * pRemListObj;
+    Tcl_Obj ** pRemArgv;
+    Tcl_Obj ** pElemArgv;
+-   int   elemCount;
+-   int   remIdx, remCount;
++   Tcl_Size elemCount;
++   Tcl_Size remCount;
++   int remIdx;
+    int   group;
+    int   control;
+    int   netwop, pil, start_time;
+@@ -1061,8 +1063,9 @@
+    Tcl_Obj  * pRemListObj;
+    Tcl_Obj ** pRemArgv;
+    Tcl_Obj ** pElemArgv;
+-   int   elemCount;
+-   int   remIdx, remCount;
++   Tcl_Size elemCount;
++   Tcl_Size remCount;
++   int remIdx;
+    int   control, toffset, group, start_time, netwop;
+    bool  changed;
+    int   result;
+@@ -1249,7 +1252,7 @@
+    char  tag_buf[20];
+    int   groupTag;
+    int   disable;
+-   int   elemCount;
++   Tcl_Size elemCount;
+    uint  entryCount = 0;
+    sint  remIdx;
+    int   result;
+@@ -1414,7 +1417,8 @@
+    Tcl_Obj  * pTmpObj;
+    time_t     expireThreshold;
+    bool       elem_ok;
+-   int        remIdx, remCount, elemCount;
++   Tcl_Size remCount, elemCount;
++   int remIdx;
+    int        group, cni, netwop, pil, start_time, stop_time;
+ 
+    if (isRemPiCacheInitialized)
+diff -ru a/epgui/shellcmd.c b/epgui/shellcmd.c
+--- a/epgui/shellcmd.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/shellcmd.c	2026-12-11 13:31:38.295906677 +0100
+@@ -713,7 +713,7 @@
+ {
+    const char * pCmdStr;
+    int    ctrl;
+-   int    cmdLen;
++   Tcl_Size cmdLen;
+    int    result;
+ 
+    if ( (Tcl_GetIndexFromObj(interp, pTypeObj, pCtxMenuTypeKeywords, "keyword", TCL_EXACT, &ctrl) != TCL_OK) ||
+@@ -779,7 +779,7 @@
+ {
+    Tcl_Obj  * pParseObj;
+    Tcl_Obj ** pParseObjv;
+-   int  elCount;
++   Tcl_Size elCount;
+ 
+    pParseObj = PiOutput_ParseScript(interp, pCmdObj, pPiBlock);
+    if (pParseObj != NULL)
+diff -ru a/epgui/wintv.c b/epgui/wintv.c
+--- a/epgui/wintv.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/wintv.c	2026-12-11 13:31:38.298663400 +0100
+@@ -585,7 +585,8 @@
+    const char    * pTmpStr;
+    CONST84 char ** cfArgv;
+    int shmEnable, tunetv, follow, doPop;
+-   int cfArgc, idx;
++   Tcl_Size cfArgc;
++   int idx;
+    int result = TCL_ERROR;
+ 
+    pTmpStr = Tcl_GetVar(interp, "wintvcf", TCL_GLOBAL_ONLY|TCL_LEAVE_ERR_MSG);
+diff -ru a/epgui/xawtv.c b/epgui/xawtv.c
+--- a/epgui/xawtv.c	2008-09-26 18:05:32.000000000 +0200
++++ b/epgui/xawtv.c	2026-12-11 13:31:38.303319495 +0100
+@@ -1820,7 +1820,8 @@
+ {
+    Tcl_Obj  * pVarObj;
+    Tcl_Obj ** pCfObjv;
+-   int  cfCount, idx;
++   Tcl_Size cfCount;
++   int idx;
+    Tcl_Obj * result = NULL;
+ 
+    pVarObj = Tcl_GetVar2Ex(interp, "xawtvcf", NULL, TCL_GLOBAL_ONLY);
+@@ -1856,7 +1857,8 @@
+    int xawtvProto, xicccProto;
+    const char * pTmpStr;
+    CONST84 char ** cfArgv;
+-   int  cfArgc, idx;
++   Tcl_Size cfArgc;
++   int idx;
+    int result = TCL_ERROR;
+ 
+    memset(pNewXawtvcf, 0, sizeof(*pNewXawtvcf));  // compiler dummy

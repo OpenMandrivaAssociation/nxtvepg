@@ -7,6 +7,7 @@ License:	GPLv2+
 Group:		Video
 URL:		https://nxtvepg.sourceforge.net/
 Source0:	%{name}-%{version}.tar.gz
+Patch0:		nxtvepg-2.8.1-tcl9-size.patch
 Source1:	%{name}-icon-16.png
 Source2:	%{name}-icon-32.png
 Source3:	%{name}-icon-48.png
@@ -41,6 +42,7 @@ refer to the documentation in the "Help" menus or the UNIX manual page.
 
 %prep
 %setup -q
+%patch 0 -p1
 # Tcl_Interp is opaque. Read the command result through the public call.
 sed -i 's/interp->result/Tcl_GetStringResult(interp)/g' epgui/pinetbox.c epgui/pilistbox.c
 
